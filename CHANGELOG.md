@@ -2,6 +2,9 @@
 
 Live at https://arsheri.vercel.app (Vercel deploys every push to `main`).
 
+## 2026-12-01 (ticket wording)
+- Provost IT: "Assisting with and resolving 5–10 TeamDynamix tickets a week" (was "Resolving"), matching the resume.
+
 ## 2026-12-01 (later)
 - Each personal project now has a measured result from its new reproducible benchmark: Credential Leak Scanner (100% recall, false positives 84% → 0%, 0 on 305K lines), Canary (0 false alarms in 100 benign runs; decoys catch the 1st encrypted file vs 10), Phishing Risk Analyzer (100% of homographs, false positives cut 98% to 0.12%), KitchenSense (1.7× more expiring food used, 21% less waste). Test counts updated (44, 63, 121).
 
