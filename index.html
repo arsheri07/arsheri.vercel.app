@@ -712,7 +712,7 @@ html,body{overflow-x:clip}  /* the hero glow extends past the edges on purpose *
       <div class="proj-top">
         <h2 class="proj-name">Credential Leak Scanner</h2>
         <div class="proj-top-right">
-          <div class="proj-meta">Nov 2026 · personal project · 43 tests</div>
+          <div class="proj-meta">Nov 2026 · personal project · 44 tests</div>
           <a class="repo-link" href="https://github.com/arsheri07/credential-leak-scanner" target="_blank" rel="noopener">github.com/arsheri07/credential-leak-scanner</a>
         </div>
       </div>
@@ -734,7 +734,8 @@ html,body{overflow-x:clip}  /* the hero glow extends past the edges on purpose *
       <div class="writeup">
         <p>Committing a credential is one of the most common ways cloud accounts get compromised, and deleting it in the next commit doesn't help: the key is still in the history for anyone who clones the repo. Credential Leak Scanner checks files, directories, and every line ever added in git history, then reports the file, line, and commit where each secret appeared.</p>
         <p>It ships 13 detection rules (AWS, GitHub, Slack, Stripe, Google, Anthropic, and OpenAI keys, PEM private keys, JWTs, passwords inside database URLs, and hard-coded <code>password = "..."</code> assignments). Output comes as readable text, JSON, or SARIF, which GitHub code scanning reads directly. Exit codes make it work as a pre-commit hook or a CI gate.</p>
-        <p>Pure Python standard library, no dependencies. 43 pytest tests cover every rule, the false-positive cases, redaction, and a repo where a secret is committed and then deleted. The tests build their fake keys at runtime, so the repo passes its own scan.</p>
+        <p>Pure Python standard library, no dependencies. 44 pytest tests cover every rule, the false-positive cases, redaction, and a repo where a secret is committed and then deleted. The tests build their fake keys at runtime, so the repo passes its own scan.</p>
+        <p><b>Measured</b> (<code>bench/benchmark.py</code>, seeded): 100% recall on 1,300 generated secrets across all 13 rules. Regex alone flagged 84% of 400 secret lookalikes (placeholders, low-entropy values); with the entropy and placeholder checks, 0%. On real code, 305,000 lines of the Python standard library, it reports 0 findings at about 85,000 lines per second. Writing the benchmark also caught a bug: keys ending in <code>-</code> or <code>_</code> slipped past a trailing word boundary, now fixed and tested.</p>
       </div>
       <div class="decision">
         <div class="decision-label">The decision</div>
@@ -781,6 +782,7 @@ html,body{overflow-x:clip}  /* the hero glow extends past the edges on purpose *
         <p>Missing an ingredient doesn't always mean a trip to the store, so matching is substitution-aware: olive oil can stand in for butter, lime for lemon, shallots for onion. A recipe whose every gap is covered is marked "ready with swaps" and ranked first. Each swap is re-checked against your dietary restrictions with the swap applied (a dairy-free cook is never told to use cream), and the meal planner counts swapped ingredients as already owned.</p>
         <p>Expiry dates drive "use it soon", the planner's urgency order, and "what should I cook right now", so they need to be right. They used to be one number per category: chicken and eggs both got three days. Each item now gets its own estimate from a table of about 120 foods (chicken 2 days, eggs 28, garlic 90), matched on whole words with the most specific term winning, so <code>peanut butter</code> isn't butter and <code>coconut milk</code> isn't milk. Frozen anything gets 90 days. The same table sorts the shopping list by store aisle. 26 unit tests cover it, including the matcher end to end against an in-memory database stand-in.</p>
         <p>The backend runs as a two-service dev/stage pipeline on Zerops, with database migrations that apply atomically and automatically on every deploy. I drove the whole build-deploy-debug loop through Claude Code and Zerops' control-plane tooling, debugging against live logs rather than clicking through a cloud console.</p>
+        <p><b>Measured</b> (<code>npm run bench</code>, 1,000 simulated pantries): a 7-day plan uses 39% of the food that would spoil that week, versus 23% when the planner only minimizes shopping and 17% for random recipes, which is 1.7&times; as much rescued food and 21% less waste. It buys more groceries to do it, because the recipes that save expiring food aren't always ones you can already make.</p>
       </div>
       <div class="decision">
         <div class="decision-label">The decision</div>
@@ -803,7 +805,7 @@ html,body{overflow-x:clip}  /* the hero glow extends past the edges on purpose *
       <div class="proj-top">
         <h2 class="proj-name">Canary</h2>
         <div class="proj-top-right">
-          <div class="proj-meta">Sep 2026 · personal project · 61 tests</div>
+          <div class="proj-meta">Sep 2026 · personal project · 63 tests</div>
           <a class="repo-link" href="https://github.com/arsheri07/canary" target="_blank" rel="noopener">github.com/arsheri07/canary</a>
         </div>
       </div>
@@ -838,6 +840,7 @@ html,body{overflow-x:clip}  /* the hero glow extends past the edges on purpose *
         <p>Ransomware doesn't announce itself, but it does have to encrypt. That's the property this leans on: encryption is designed to produce output indistinguishable from noise, and noise looks measurably different from English text.</p>
         <p>The monitor also has to protect itself. Every verdict is "compared to the baseline," so the baseline is what an attacker would edit: encrypt a file, write its new hash into the snapshot, and nothing looks wrong. Each snapshot is signed with HMAC-SHA256 under a private key, checked in constant time on every scan; an edited baseline is refused outright. Ignore patterns (<code>.canaryignore</code>) are frozen inside that signature, so adding <code>*.docx</code> to the ignore file can't blind it either. </p>
         <p>The statistical signals need damage to pile up before they can tell an attack from a busy afternoon. Decoy files need none. <code>canary plant</code> writes files like <code>!_Passwords_backup.txt</code> that look worth encrypting, sort ahead of real files so a folder walker reaches them first, and that nothing legitimate ever opens. One encrypted decoy is CRITICAL on its own. The decoy list lives inside the signed baseline, so malware can't quietly retire one first, and <code>watch --on-alert</code> runs a notification command once per escalation, without a shell. 61 tests, including ones that attack Canary's own baseline, run in CI on Linux and macOS.</p>
+        <p><b>Measured</b> (<code>bench/benchmark.py</code>, 300-file folder): 0 false alarms across 100 benign runs, including 150-file refactors, 200-file installs and bulk cleanups. On the quietest attack, encrypting files in place with no rename or ransom note, the statistical signals alarm at the 10th file; with decoys planted, the first encrypted file raises CRITICAL. The benchmark also exposed a bug: decoys were too small to measure as encrypted, so they stopped at HIGH. They are now padded to 4 KB. Baseline speed is about 3,800 files per second.</p>
       </div>
       <div class="decision">
         <div class="decision-label">The decision</div>
@@ -850,7 +853,7 @@ html,body{overflow-x:clip}  /* the hero glow extends past the edges on purpose *
       <div class="proj-top">
         <h2 class="proj-name">Phishing Risk Analyzer</h2>
         <div class="proj-top-right">
-          <div class="proj-meta">Aug 2026 · personal project · 118 tests</div>
+          <div class="proj-meta">Aug 2026 · personal project · 121 tests</div>
           <a class="repo-link" href="https://github.com/arsheri07/phishing-risk-analyzer" target="_blank" rel="noopener">github.com/arsheri07/phishing-risk-analyzer</a>
           <a class="repo-link" href="https://phishing-risk-analyzer-suk0.onrender.com" target="_blank" rel="noopener">live demo</a>
         </div>
@@ -882,7 +885,8 @@ html,body{overflow-x:clip}  /* the hero glow extends past the edges on purpose *
         <p>That verification answers one specific question — does this message genuinely come from the domain it claims to? It doesn't answer whether that domain deserves your trust, which is why lookalike-domain detection runs as a separate layer on top.</p>
         <p>The hardest lookalikes aren't misspellings. <code>nоrthbank.com</code> with a Cyrillic <code>о</code> renders identically, travels as punycode, and passes SPF, DKIM and DMARC, because the attacker really does own it. Every link domain is decoded and reduced to a confusable skeleton (the Unicode TR39 idea browsers use), then matched against the brand list exactly. It also flags links whose visible text names one site while the href opens another. Building it exposed a real bug: Python's email parser was turning non-ASCII body text into <code>\u</code> escapes, so the lookalike letter never reached the detector at all.</p>
         <p>Authentication also can't see two places lures hide. The display name ("Microsoft 365") is free text nothing verifies, so a brand name over an unrelated address scores on its own; matching is whole-word, so "Study Groups" never trips UPS. Attachments are judged by name only, never opened: <code>Mailbox_Restore.pdf.exe</code>, a right-to-left override that makes <code>.exe</code> display as <code>.pdf</code>, disk images, macro documents and HTML sign-in pages. A sample with SPF, DKIM and DMARC all passing still scores DANGEROUS.</p>
-        <p>Built independently: the Flask REST API, the scoring engine, and the interface (including a session case log and plain-text reports for IT tickets), backed by 118 pytest tests.</p>
+        <p>Built independently: the Flask REST API, the scoring engine, and the interface (including a session case log and plain-text reports for IT tickets), backed by 121 pytest tests.</p>
+        <p><b>Measured</b> (<code>bench/benchmark.py</code>): against 1,034 generated lookalikes of the 22 protected brands it catches 100% of IDN homographs and 96% overall. The first run also flagged 7.2% of the 10,000 most-visited real sites, because a flat two-edit rule made <code>irs</code> and <code>ups</code> match <code>acs.org</code> and <code>aps.com</code>. Scaling the allowed distance with brand length and requiring a lure word for brand-plus-word domains cut false positives 98%, to 12 of 10,266 (0.12%).</p>
       </div>
       <div class="decision">
         <div class="decision-label">The decision</div>

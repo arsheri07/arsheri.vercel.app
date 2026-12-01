@@ -2,6 +2,9 @@
 
 Live at https://arsheri.vercel.app (Vercel deploys every push to `main`).
 
+## 2026-12-01 (later)
+- Each personal project now has a measured result from its new reproducible benchmark: Credential Leak Scanner (100% recall, false positives 84% → 0%, 0 on 305K lines), Canary (0 false alarms in 100 benign runs; decoys catch the 1st encrypted file vs 10), Phishing Risk Analyzer (100% of homographs, false positives cut 98% to 0.12%), KitchenSense (1.7× more expiring food used, 21% less waste). Test counts updated (44, 63, 121).
+
 ## 2026-12-01
 - ADSC × American Airlines project finished: dates Oct 2026 — Dec 2026, live dot removed, bullets in past tense.
 - Provost IT Executive Support: bullets now name the actual tools (TeamDynamix, Active Directory, SCCM, Pharos printing, DBAN) and the user-data backup step in deployments. Tools list adds Active Directory, SCCM, TeamDynamix.
