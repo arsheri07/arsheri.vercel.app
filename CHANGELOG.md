@@ -2,6 +2,10 @@
 
 Live at https://arsheri.vercel.app (Vercel deploys every push to `main`).
 
+## 2026-12-01
+- ADSC × American Airlines project finished: dates Oct 2026 — Dec 2026, live dot removed, bullets in past tense.
+- Provost IT Executive Support: bullets now name the actual tools (TeamDynamix, Active Directory, SCCM, Pharos printing, DBAN) and the user-data backup step in deployments. Tools list adds Active Directory, SCCM, TeamDynamix.
+
 ## 2026-11-26 (evening)
 - **Security headers:** strict Content-Security-Policy and friends via `vercel.json`. To make `script-src 'self'` possible, the five inline scripts moved to `js/` (theme, checks, labs, planner, decoy) and the headshot's inline `onerror` became a listener.
 - **Fixed:** the Credential Leak Scanner demo built its findings list with `innerHTML` from text typed into the box; it now uses `textContent`.
