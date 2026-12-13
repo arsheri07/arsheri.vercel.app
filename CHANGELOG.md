@@ -2,6 +2,11 @@
 
 Live at https://arsheri.vercel.app (Vercel deploys every push to `main`).
 
+## 2026-12-12
+- Phones: long repo links (credential-leak-scanner, phishing-risk-analyzer) were cut off at the card edge; they now wrap under 480 px.
+- Stats strip: 255 tests across my own repos (44 + 63 + 121 + 27; was 248).
+- HumansRUS: "the current goal" instead of "this semester's goal" (project continues next semester).
+
 ## 2026-12-01 (ticket wording)
 - Provost IT: "Assisting with and resolving 5–10 TeamDynamix tickets a week" (was "Resolving"), matching the resume.
 

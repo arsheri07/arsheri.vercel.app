@@ -543,6 +543,10 @@ main{counter-reset:sec}
 .decision-label{color:var(--accent)}
 .chip{border-radius:999px;padding:3px 10px;background:var(--paper)}
 .repo-link{border-radius:999px;padding:4px 12px}
+/* long repo names wrapped off the edge of the card on phones */
+.proj-top-right{min-width:0;max-width:100%}
+.repo-link{max-width:100%}
+@media (max-width:480px){.repo-link{white-space:normal;overflow-wrap:anywhere}}
 .status-pill{border-radius:999px}
 .lab-btns button{border-radius:999px;padding:6px 14px}
 .vtog{border-radius:6px}
@@ -666,7 +670,7 @@ html,body{overflow-x:clip}  /* the hero glow extends past the edges on purpose *
 
     <div class="stats" aria-label="At a glance">
       <div class="stat"><b data-count="5">5</b><span>projects shipped end to end</span></div>
-      <div class="stat"><b data-count="248">248</b><span>tests across my own repos</span></div>
+      <div class="stat"><b data-count="255">255</b><span>tests across my own repos</span></div>
       <div class="stat"><b>1st</b><span>Texas A&amp;M &times; Salesforce Challenge</span></div>
       <div class="stat"><b>Top 1%</b><span>National Cyber Scholar 2024</span></div>
     </div>
@@ -948,7 +952,7 @@ html,body{overflow-x:clip}  /* the hero glow extends past the edges on purpose *
       </div>
       <div class="role-org">Aggies Create, Texas A&amp;M University</div>
       <ul>
-        <li>Leading the research and evaluation strategy for a team building AI-generated content detection models and digital watermarking protocols, with this semester's goal being a software extension that verifies whether a photo is human-made.</li>
+        <li>Leading the research and evaluation strategy for a team building AI-generated content detection models and digital watermarking protocols, with the current goal being a software extension that verifies whether a photo is human-made.</li>
         <li>Setting up quantitative testing methods and performance metrics for accuracy, reliability, and error rates so the team can compare detection models on evidence instead of impressions.</li>
         <li>Reviewing recent academic literature on baseline detection techniques, industry benchmarks, and common failure modes to shape both the team's technical approach and the watermark standard the detection work will rely on.</li>
       </ul>
