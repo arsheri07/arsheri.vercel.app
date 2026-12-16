@@ -2,6 +2,9 @@
 
 Live at https://arsheri.vercel.app (Vercel deploys every push to `main`).
 
+## 2026-12-16
+- Resume: the SWE resume is now on the site at `/Akshithreddy-Sheri-Resume.pdf`, linked from the top nav ("Resume") and Contact. Replace that one file to update it. The page CSP skips this file so browsers' PDF viewers can open it; it still gets `nosniff`.
+
 ## 2026-12-12
 - Phones: long repo links (credential-leak-scanner, phishing-risk-analyzer) were cut off at the card edge; they now wrap under 480 px.
 - Stats strip: 255 tests across my own repos (44 + 63 + 121 + 27; was 248).
