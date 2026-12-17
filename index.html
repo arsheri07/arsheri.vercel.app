@@ -672,7 +672,7 @@ html,body{overflow-x:clip}  /* the hero glow extends past the edges on purpose *
 
     <div class="stats" aria-label="At a glance">
       <div class="stat"><b data-count="5">5</b><span>projects shipped end to end</span></div>
-      <div class="stat"><b data-count="255">255</b><span>tests across my own repos</span></div>
+      <div class="stat"><b data-count="257">257</b><span>tests across my own repos</span></div>
       <div class="stat"><b>1st</b><span>Texas A&amp;M &times; Salesforce Challenge</span></div>
       <div class="stat"><b>Top 1%</b><span>National Cyber Scholar 2024</span></div>
     </div>
@@ -694,7 +694,7 @@ html,body{overflow-x:clip}  /* the hero glow extends past the edges on purpose *
       <div class="proj-top">
         <h2 class="proj-name">Lead Router</h2>
         <div class="proj-top-right">
-          <div class="proj-meta">Nov 2026 · 1st place · team of 5 · 496 tests</div>
+          <div class="proj-meta">Nov 2026 · 1st place · team of 5 · 514 tests</div>
           <span class="proj-meta">team repo · private</span>
         </div>
       </div>
@@ -705,7 +705,7 @@ html,body{overflow-x:clip}  /* the hero glow extends past the edges on purpose *
       <div class="writeup">
         <p>Sales teams lose time when hot leads sit in the wrong queue. Lead Router cleans messy lead data, scores each lead, and assigns it to a rep. It assigns 50,000 leads in 0.64 seconds and places every Critical, High, and Medium lead.</p>
         <p>I built the Salesforce-style React dashboard, where a sales manager can spot stuck leads in under 5 seconds. It shows four key numbers, a sorted lead queue, and a rep capacity view, and it explains why each lead got its score and its rep. A natural-language Ask box pulls matching records and has Claude (Haiku) answer from them, with a rule-based fallback.</p>
-        <p>On the 5-person team I also worked on routing that spreads work 30&times; more evenly across 1,506 reps, and on a cleaning step that made 0 wrong matches across 666,000 test typos, backed by 496 automated tests.</p>
+        <p>On the 5-person team I also worked on routing that spreads work 30&times; more evenly across 1,506 reps, and on a cleaning step that made 0 wrong matches across 666,000 test typos, backed by 514 automated tests.</p>
       </div>
       <div class="decision">
         <div class="decision-label">The decision</div>
@@ -718,7 +718,7 @@ html,body{overflow-x:clip}  /* the hero glow extends past the edges on purpose *
       <div class="proj-top">
         <h2 class="proj-name">Credential Leak Scanner</h2>
         <div class="proj-top-right">
-          <div class="proj-meta">Nov 2026 · personal project · 44 tests</div>
+          <div class="proj-meta">Nov 2026 · personal project · 46 tests</div>
           <a class="repo-link" href="https://github.com/arsheri07/credential-leak-scanner" target="_blank" rel="noopener">github.com/arsheri07/credential-leak-scanner</a>
         </div>
       </div>
@@ -845,7 +845,7 @@ html,body{overflow-x:clip}  /* the hero glow extends past the edges on purpose *
         <p>The harder problem is interpretation. Forty files changing could be a build finishing, or it could be ransomware working through your documents. Six signals contribute to a score, because any one of them has an innocent explanation and almost nothing legitimate produces several at once.</p>
         <p>Ransomware doesn't announce itself, but it does have to encrypt. That's the property this leans on: encryption is designed to produce output indistinguishable from noise, and noise looks measurably different from English text.</p>
         <p>The monitor also has to protect itself. Every verdict is "compared to the baseline," so the baseline is what an attacker would edit: encrypt a file, write its new hash into the snapshot, and nothing looks wrong. Each snapshot is signed with HMAC-SHA256 under a private key, checked in constant time on every scan; an edited baseline is refused outright. Ignore patterns (<code>.canaryignore</code>) are frozen inside that signature, so adding <code>*.docx</code> to the ignore file can't blind it either. </p>
-        <p>The statistical signals need damage to pile up before they can tell an attack from a busy afternoon. Decoy files need none. <code>canary plant</code> writes files like <code>!_Passwords_backup.txt</code> that look worth encrypting, sort ahead of real files so a folder walker reaches them first, and that nothing legitimate ever opens. One encrypted decoy is CRITICAL on its own. The decoy list lives inside the signed baseline, so malware can't quietly retire one first, and <code>watch --on-alert</code> runs a notification command once per escalation, without a shell. 61 tests, including ones that attack Canary's own baseline, run in CI on Linux and macOS.</p>
+        <p>The statistical signals need damage to pile up before they can tell an attack from a busy afternoon. Decoy files need none. <code>canary plant</code> writes files like <code>!_Passwords_backup.txt</code> that look worth encrypting, sort ahead of real files so a folder walker reaches them first, and that nothing legitimate ever opens. One encrypted decoy is CRITICAL on its own. The decoy list lives inside the signed baseline, so malware can't quietly retire one first, and <code>watch --on-alert</code> runs a notification command once per escalation, without a shell. 63 tests, including ones that attack Canary's own baseline, run in CI on Linux and macOS.</p>
         <p><b>Measured</b> (<code>bench/benchmark.py</code>, 300-file folder): 0 false alarms across 100 benign runs, including 150-file refactors, 200-file installs and bulk cleanups. On the quietest attack, encrypting files in place with no rename or ransom note, the statistical signals alarm at the 10th file; with decoys planted, the first encrypted file raises CRITICAL. The benchmark also exposed a bug: decoys were too small to measure as encrypted, so they stopped at HIGH. They are now padded to 4 KB. Baseline speed is about 3,800 files per second.</p>
       </div>
       <div class="decision">
