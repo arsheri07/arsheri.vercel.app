@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demos, Akshithreddy Sheri</title>
+<meta name="description" content="Interactive demos of my security and software projects that run in the browser.">
+<meta property="og:title" content="Demos, Akshithreddy Sheri"><meta property="og:description" content="Interactive demos of my security and software projects that run in the browser."><meta property="og:type" content="website"><meta property="og:image" content="https://arsheri.vercel.app/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b0308">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="index.html"><img src="favicon.svg" alt="" width="34" height="34">Akshithreddy Sheri</a>
+<button class="menu" type="button" aria-label="Menu" aria-expanded="false"><i></i></button><nav class="nav" aria-label="Main"><a href="index.html"><span data-t="Home">Home</span></a><a href="projects.html"><span data-t="Projects">Projects</span></a><a href="demos.html" aria-current=page><span data-t="Demos">Demos</span></a><a href="about.html"><span data-t="About">About</span></a><a href="Akshithreddy-Sheri-Resume.pdf"><span data-t="Resume">Resume</span></a><a href="#contact"><span data-t="Contact">Contact</span></a></nav></header>
+<main id="main">
+<section class="lead"><div class="piece" data-lock="pins"></div><h1>Demos</h1><p>Interactive demos of my projects. Everything runs in your browser and nothing you type is sent anywhere.</p></section>
+<div class="play"><section class="toy full pick2" id="lockpick"><div><h2>Lock picking</h2><p>A lock turns when the gap in every pin stack lines up with the dark line. Tap a pin to push it up one step.</p><div class="pins"><button type="button" class="pin"><i class="sp"></i><i class="dr"></i><i class="ke"></i></button><button type="button" class="pin"><i class="sp"></i><i class="dr"></i><i class="ke"></i></button><button type="button" class="pin"><i class="sp"></i><i class="dr"></i><i class="ke"></i></button><button type="button" class="pin"><i class="sp"></i><i class="dr"></i><i class="ke"></i></button><button type="button" class="pin"><i class="sp"></i><i class="dr"></i><i class="ke"></i></button></div><p class="status" role="status">0 of 5 pins set.</p><div class="go"><button type="button" class="pill hot" id="pinShow">Show me</button><button type="button" class="pill" id="pinReset">Start over</button></div></div><div class="stage2" data-lock="pick"></div></section>
+<section class="toy full route" id="route"><div><h2>Lead routing</h2><p>Describe a sales lead and see how it gets scored and who it goes to. This is a simplified version with made-up data, not the competition code.</p>
+<div class="ask"><b id="qa">What did they do?</b><div class="pick" role="group" aria-labelledby="qa" data-q="act"><button type="button" class="vtog" data-v="40" data-why="asked for a demo" aria-pressed="true">Asked for a demo</button><button type="button" class="vtog" data-v="25" data-why="viewed pricing" aria-pressed="false">Viewed pricing</button><button type="button" class="vtog" data-v="10" data-why="downloaded a guide" aria-pressed="false">Downloaded a guide</button></div>
+<b id="qb">Company size</b><div class="pick" role="group" aria-labelledby="qb" data-q="size"><button type="button" class="vtog" data-v="30" data-why="large company" aria-pressed="false">500+</button><button type="button" class="vtog" data-v="20" data-why="mid-size company" aria-pressed="true">50–500</button><button type="button" class="vtog" data-v="8" data-why="small company" aria-pressed="false">Under 50</button></div>
+<b id="qc">When are they buying?</b><div class="pick" role="group" aria-labelledby="qc" data-q="when"><button type="button" class="vtog" data-v="30" data-why="buying this month" aria-pressed="true">This month</button><button type="button" class="vtog" data-v="15" data-why="buying this quarter" aria-pressed="false">This quarter</button><button type="button" class="vtog" data-v="3" data-why="just looking" aria-pressed="false">Just looking</button></div></div>
+<div class="lab-btns"><button type="button" id="routeGo">Route this lead</button><button type="button" class="ghost" id="routeTen">Send 10 random leads</button><button type="button" class="ghost" id="routeReset">Reset</button></div></div>
+<div><p class="score" role="status" id="routeOut"></p><ul class="reps" id="reps"></ul></div></section>
+<div><section class="toy" id="leak"><h2>Secret scanner</h2><p>This is a config file about to be committed. Add a fake key and see if the scanner stops it.</p><div class="lab" data-lab="secrets">
+        <div class="lab-head"><span>try it · scan a config file</span><span>credscan --stdin</span></div>
+        <div class="lab-body">
+          <label class="lab-k" for="secText">config.py</label>
+          <textarea id="secText" spellcheck="false" rows="5"></textarea>
+          <div class="lab-out" aria-live="polite">Secrets found: <b id="secCount">0</b> &nbsp;Result: <b id="secVerdict" class="verdict">pass</b> <span id="secNote"></span></div>
+          <ol class="sec-list" id="secList"></ol>
+          <div class="lab-btns"><button type="button" id="secLeak">leak a key</button><button type="button" id="secPlace" class="ghost">use a placeholder</button><button type="button" id="secReset" class="ghost">reset</button></div>
+        </div>
+      </div></section>
+<section class="toy" id="entropy"><h2>Encryption check</h2><p>Canary measures how random a file looks. Type something, then encrypt it.</p><div class="lab" data-lab="entropy">
+        <div class="lab-head"><span>try it · entropy check</span><span>canary --scan</span></div>
+        <div class="lab-body">
+          <label class="lab-k" for="entText">Your note</label>
+          <textarea id="entText" spellcheck="false">Quarterly budget notes: rent is due on the first, payroll runs on the fifteenth, and the new laptops ship next week.</textarea>
+          <div class="lab-meter" aria-hidden="true"><div class="fill"></div><span class="mk" style="left:55%"></span><span class="mk hot" style="left:98.75%"></span></div>
+          <div class="lab-scale" aria-hidden="true"><span>0</span><span>typical text ≈ 4.4</span><span>encrypted ≥ 7.9</span></div>
+          <div class="lab-out" aria-live="polite">Randomness (0–8): <b id="entNum">0.00</b> &nbsp;Result: <b id="entVerdict" class="verdict">pass</b> <span id="entNote"></span></div>
+          <div class="lab-btns"><button type="button" id="entEncrypt">encrypt it</button><button type="button" id="entReset" class="ghost">reset</button></div>
+        </div>
+      </div></section>
+<section class="toy" id="dinner"><h2>Meal planner</h2><p>Allergies remove recipes. Preferences only change the order.</p><div class="lab" data-lab="meals">
+        <div class="lab-head"><span>try it · plan tonight's dinner</span><span>allergies filter · preferences rank</span></div>
+        <div class="lab-body">
+          <div class="lab-k">Allergies</div>
+          <div class="pick" id="allergyPick">
+            <button type="button" class="vtog" data-a="dairy" aria-pressed="false">dairy</button>
+            <button type="button" class="vtog" data-a="gluten" aria-pressed="false">gluten</button>
+            <button type="button" class="vtog" data-a="peanuts" aria-pressed="false">peanuts</button>
+          </div>
+          <div class="lab-k" style="margin-top:10px">Preferences</div>
+          <div class="pick" id="prefPick">
+            <button type="button" class="vtog" data-p="veg" aria-pressed="false">vegetarian</button>
+            <button type="button" class="vtog" data-p="quick" aria-pressed="false">under 20 min</button>
+            <button type="button" class="vtog" data-p="spicy" aria-pressed="false">spicy</button>
+          </div>
+          <ol class="meal-list" id="mealList" aria-live="polite"></ol>
+          <div class="lab-out" id="mealOut"></div>
+        </div>
+      </div></section></div>
+<div><section class="toy" id="phish"><h2>Phishing score</h2><p>Tap any result to flip it, and watch how the risk score responds.</p><div class="lab" data-lab="mail">
+        <div class="lab-head"><span>try it · score an email</span><span>click a verdict to flip it</span></div>
+        <div class="lab-body">
+          <div class="mail-hdr"><span class="lab-k">from:</span> <span id="mailFrom">billing@northbank.com</span><br><span class="lab-k">subject:</span> Your statement is ready<br><span class="lab-k">attached:</span> <span id="mailAttach">statement.pdf</span></div>
+          <div class="mail-rows">
+            <div>Sent from an approved server (SPF)<button type="button" class="vtog" data-k="spf" aria-pressed="true">pass</button></div>
+            <div>Signature is valid (DKIM)<button type="button" class="vtog" data-k="dkim" aria-pressed="true">pass</button></div>
+            <div>Sender matches the domain (DMARC)<button type="button" class="vtog" data-k="dmarc" aria-pressed="true">pass</button></div>
+            <div>Lookalike domain<button type="button" class="vtog" data-k="look" aria-pressed="false">no</button></div>
+            <div>Swapped-letter domain<button type="button" class="vtog" data-k="homo" aria-pressed="false">no</button></div>
+            <div>Fake sender name<button type="button" class="vtog" data-k="disp" aria-pressed="false">no</button></div>
+            <div>Disguised attachment<button type="button" class="vtog" data-k="att" aria-pressed="false">no</button></div>
+          </div>
+          <div class="lab-meter" aria-hidden="true"><div class="fill" id="mailBar"></div></div>
+          <div class="lab-out" aria-live="polite">Risk: <b id="mailScore">0</b>/100 &nbsp;Result: <b id="mailVerdict" class="verdict">low</b> <span id="mailWhy"></span></div>
+        </div>
+      </div></section>
+<section class="toy" id="decoys"><h2>Ransomware decoys</h2><p>Files get encrypted in name order. Try it with decoys planted, then without.</p><div class="lab" data-lab="decoy">
+        <div class="lab-head"><span>try it · decoy files</span><span>canary plant ~/Documents</span></div>
+        <div class="lab-body">
+          <div class="pick"><button type="button" class="vtog" id="decoyToggle" aria-pressed="true">decoys planted</button></div>
+          <ol class="file-list" id="decoyFiles" aria-live="polite"></ol>
+          <div class="lab-out" aria-live="polite">Risk: <b id="decoyScore">0</b>/100 &nbsp;Result: <b id="decoyVerdict" class="verdict">normal</b> <span id="decoyNote"></span></div>
+          <div class="lab-btns"><button type="button" id="decoyRun">run ransomware</button><button type="button" id="decoyReset" class="ghost">reset</button></div>
+        </div>
+      </div></section></div></div>
+</main>
+<footer class="end" id="contact">
+<div class="say2"><h2>Contact</h2><p>I'm open to Summer 2027 internships and Fall or Spring co-ops in security, IT, and software engineering.</p>
+<div class="go"><a class="pill hot" href="mailto:akshithreddysheri@gmail.com">Email me <i>→</i></a><button class="pill copy-mail" type="button" data-mail="akshithreddysheri@gmail.com">Copy address</button><a class="pill" href="Akshithreddy-Sheri-Resume.pdf">Resume</a></div></div>
+<div class="stage2" data-lock="open"></div>
+<div class="fine"><nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/akshithreddy-sheri">LinkedIn</a><a href="https://github.com/arsheri07?tab=repositories">GitHub</a><a href="mailto:akshithreddysheri@gmail.com">akshithreddysheri@gmail.com</a><a href="tel:5126496884">512-649-6884</a></nav><span>Austin, TX</span></div>
+</footer>
+<div class="toast" role="status"></div>
+<script src="js/site.js" defer></script><script src="js/lock.js" defer></script><script src="js/labs.js" defer></script><script src="js/decoy.js" defer></script><script src="js/planner.js" defer></script>
+</body>
+</html>

@@ -4,7 +4,7 @@ Personal portfolio of **Akshithreddy Sheri**, Computer Science at Texas A&M, foc
 
 **Live:** [arsheri.vercel.app](https://arsheri.vercel.app)
 
-The design borrows from an email `Authentication-Results` header: every claim on the page is presented as a check that passes, and every link goes to the source. The hero renders it as a terminal window, followed by a stats strip; projects are cards with a per-track accent (green for security, blue for full-stack), experience is a timeline, and sections are numbered.
+Four static pages (Home, Projects, Demos, About) built around a 3D padlock that comes apart as you scroll. The padlock is drawn with plain WebGL in `js/lock.js`, with no 3D library.
 
 ## Projects featured
 
@@ -14,7 +14,7 @@ The design borrows from an email `Authentication-Results` header: every claim on
 | [Credential Leak Scanner](https://github.com/arsheri07/credential-leak-scanner) | CLI that finds leaked API keys and passwords in code and git history |
 | [KitchenSense](https://github.com/arsheri07/kitchen-sense) | Full-stack app that turns fridge photos into a PostgreSQL inventory |
 | [Canary](https://github.com/arsheri07/canary) | File integrity monitor that detects ransomware through entropy |
-| [Phishing Risk Analyzer](https://github.com/arsheri07/phishing-risk-analyzer) | Flask app that scores scam risk with real SPF/DKIM/DMARC checks ([live demo](https://phishing-risk-analyzer-suk0.onrender.com)) |
+| [Phishing Risk Analyzer](https://github.com/arsheri07/phishing-risk-analyzer) | Flask app that scores scam risk with real SPF/DKIM/DMARC checks |
 
 ## Interactive demos
 
@@ -25,11 +25,12 @@ Each project has a small in-browser demo that runs the real idea, not a screensh
 - **Phishing Risk Analyzer:** toggle SPF, DKIM, DMARC, a lookalike domain, a homograph (a Cyrillic letter posing as a Latin one), a fake display name, and a `.pdf.exe` attachment to see the risk score respond
 - **KitchenSense:** toggle allergies and preferences; restrictions remove recipes, preferences reorder them
 
-Also: dark mode, a command palette (`/` or Ctrl/Cmd+K), project filters, and a skill-to-project map.
+- **Lead routing:** a simplified scoring and assignment demo with made-up data, not the competition code
+- **Lock picking:** set five pins to open the 3D padlock
 
 ## Stack
 
-One static `index.html` with inline CSS, vanilla JavaScript in `js/` (no inline scripts or event handlers), plus `images/`. No framework, no build step, no tracking. Fonts: IBM Plex Mono and IBM Plex Sans.
+Static HTML, one `style.css`, and vanilla JavaScript in `js/`. No framework and no tracking. Fonts (Anton and Figtree, SIL Open Font License) are served from `fonts/`.
 
 ## Security headers
 
@@ -38,3 +39,5 @@ One static `index.html` with inline CSS, vanilla JavaScript in `js/` (no inline 
 ## Deploy
 
 Hosted on Vercel and connected to this repo: every push to `main` deploys to [arsheri.vercel.app](https://arsheri.vercel.app).
+
+The site before this redesign is saved as the tag `previous-site-2026-12-18`.

@@ -2,6 +2,11 @@
 
 Live at https://arsheri.vercel.app (Vercel deploys every push to `main`).
 
+## 2026-12-29
+- Redesign: four pages, a 3D padlock, new project illustrations, and lead routing and lock picking demos. Fonts are now stored with the site.
+- Removed the Phishing Risk Analyzer live demo link: its host was returning 429 to visitors. The built-in demo stays.
+- Previous version saved as the tag `previous-site-2026-12-18`.
+
 ## 2026-12-16
 - Resume: the SWE resume is now on the site at `/Akshithreddy-Sheri-Resume.pdf`, linked from the top nav ("Resume") and Contact. Replace that one file to update it. The page CSP skips this file so browsers' PDF viewers can open it; it still gets `nosniff`.
 
