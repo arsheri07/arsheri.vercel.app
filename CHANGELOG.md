@@ -5,6 +5,7 @@ Live at https://arsheri.vercel.app (Vercel deploys every push to `main`).
 ## 2026-12-29
 - Redesign: four pages, a 3D padlock, new project illustrations, and lead routing and lock picking demos. Fonts are now stored with the site.
 - Removed the Phishing Risk Analyzer live demo link: its host was returning 429 to visitors. The built-in demo stays.
+- New Canary illustration, a real result screenshot for Phishing Risk Analyzer, and the Zerops participation certificate removed.
 - Previous version saved as the tag `previous-site-2026-12-18`.
 
 ## 2026-12-16
