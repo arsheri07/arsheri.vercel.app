@@ -120,7 +120,7 @@
 
   // one piece on its own: middle point, how much room it needs, resting angle
   var SOLO = { key: { c: [0, KY, .72], u: 2.7, yaw: -1.15, roll: .5 }, pins: { c: [0, 2.03, 0], u: 2.0, yaw: -1.2, roll: .12, e: 1 }, shackle: { c: [0, 1.22, 0], u: 2.3, yaw: -.5, roll: -.22 } };
-  var W, H, D, mx = 0, my = 0, tx = 0, ty = 0, spin = 0, vel = 0, drag = null, last = 0, born = performance.now();
+  var W, H, D, mx = 0, my = 0, tx = 0, ty = 0, spin = 0, vel = 0, drag = null, last = 0, born = performance.now(), clock = 0, sway = 1, used = born; // the idle sway fades out 4 seconds after the last scroll, click or mouse move
   var S = hosts.map(function (el) { return { el: el, mode: el.dataset.lock, e: 0, o: 0, labels: [].slice.call(el.querySelectorAll('[data-part]')) }; });
   function fit() { D = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 2 : 1.75); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * D; cv.height = H * D; gl.viewport(0, 0, cv.width, cv.height); wake(); }
   function target(s) { // how far apart, how open
@@ -133,13 +133,14 @@
   function wake() { if (!busy) { busy = true; requestAnimationFrame(frame); } }
   function frame(now) {
     busy = false; var dt = Math.min(50, now - last) / 16.7; last = now;
+    sway += ((now - used < 4000 ? 1 : 0) - sway) * .04 * dt; if (!still) clock += dt * 16.7 / 1000 * sway;
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     mx += (tx - mx) * .07 * dt; my += (ty - my) * .07 * dt; if (!drag) { spin += vel * dt; vel *= .94; spin *= 1 - .012 * dt; }
-    var any = false;
+    var any = false, moving = now - used < 4000 || sway > .01 || Math.abs(vel) > .0005 || Math.abs(spin) > .002 || Math.abs(tx - mx) + Math.abs(ty - my) > .002;
     S.forEach(function (s) {
       var b = s.el.getBoundingClientRect(); if (b.bottom < 0 || b.top > H || !b.width) return; any = true;
       var g = target(s), q = still ? 1 : Math.min(1, .13 * dt); s.e += (g[0] - s.e) * q; s.o += (g[1] - s.o) * q * .7;
-      var e = s.e, o = s.o, t = still ? 0 : (now - born) / 1000;
+      var e = s.e, o = s.o, t = clock; if (Math.abs(g[0] - e) + Math.abs(g[1] - o) > .002) moving = true;
       var intro = still ? 1 : ease(0, 1, (now - born) / 1100), unitPx = Math.min(b.width / (4 + (b.width < 600 || (b.width < 900 && b.height > b.width) ? 3.5 : 2.35) * e), b.height / (4 + 2.35 * e)) * (.8 + .2 * intro);
       var yaw = -.5 + .16 * sin(t * .6) - e * .52 + mx * .35 + spin + (1 - intro) * -2.4 + o * .15, pitch = .16 + .05 * sin(t * .8) + e * .12 + my * .22;
       var root = mul(mul(move(b.width < 600 || (b.width < 900 && b.height > b.width) ? .55 * e : 0, 0, 0), rx(pitch)), mul(ry(yaw), move(0, -.42 - 1.12 * e - .15 * o, -.4 * e)));
@@ -162,9 +163,9 @@
         l.style.transform = 'translate(' + (b.width / 2 + x * unitPx * f).toFixed(1) + 'px,' + (b.height / 2 - y * unitPx * f).toFixed(1) + 'px)';
       });
     });
-    if (any && !document.hidden && (!still || Math.abs(vel) > .0005 || drag)) wake();
+    if (any && !document.hidden && (moving && !still || Math.abs(vel) > .0005 || drag)) wake();
   }
-  addEventListener('resize', fit); addEventListener('scroll', wake, { passive: true }); document.addEventListener('visibilitychange', wake);
+  addEventListener('resize', fit); function touch() { used = performance.now(); wake(); } ['scroll', 'pointermove', 'pointerdown', 'click', 'keydown'].forEach(function (n) { addEventListener(n, touch, { passive: true }); }); document.addEventListener('visibilitychange', wake);
   addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && !still) { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; } if (drag !== null && drag !== false) { vel = (e.clientX - drag) * .0022; spin += (e.clientX - drag) * .009; drag = e.clientX; wake(); } }, { passive: true });
   hosts.forEach(function (h) { h.addEventListener('pointerdown', function (e) { if (e.target.closest('button')) return; if (e.pointerType === 'mouse') { drag = e.clientX || 1; h.classList.add('held'); wake(); } }); });
   addEventListener('pointerup', function () { drag = null; hosts.forEach(function (h) { h.classList.remove('held'); }); });

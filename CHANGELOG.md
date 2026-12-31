@@ -3,6 +3,9 @@
 Live at https://arsheri.vercel.app (Vercel deploys every push to `main`).
 
 ## 2026-12-30
+- Light and dark switch (dark by default, remembers the choice) and project filters: All, Security, Web apps.
+- Real result screenshots for Canary, Credential Leak Scanner, and KitchenSense.
+- The 3D padlock stops drawing a few seconds after the last movement, the home page scroll is shorter, and result images are smaller.
 - Addresses from the old one-page site (such as `/#canary`) now open the right project.
 - Clearer wording for the Phishing Risk Analyzer deep scan and Lead Router team work; phone and tablet layout fixes; canonical links.
 

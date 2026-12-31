@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="nojs">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -9,12 +9,13 @@
 <link rel="canonical" href="https://arsheri.vercel.app/demos.html">
 <meta name="theme-color" content="#1b0308">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="js/theme.js"></script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="index.html"><img src="favicon.svg" alt="" width="34" height="34">Akshithreddy Sheri</a>
-<button class="menu" type="button" aria-label="Menu" aria-expanded="false"><i></i></button><nav class="nav" aria-label="Main"><a href="index.html"><span data-t="Home">Home</span></a><a href="projects.html"><span data-t="Projects">Projects</span></a><a href="demos.html" aria-current=page><span data-t="Demos">Demos</span></a><a href="about.html"><span data-t="About">About</span></a><a href="Akshithreddy-Sheri-Resume.pdf"><span data-t="Resume">Resume</span></a><a href="#contact"><span data-t="Contact">Contact</span></a></nav></header>
+<button class="theme" type="button" aria-label="Switch to light mode" title="Light or dark"><i></i></button><button class="menu" type="button" aria-label="Menu" aria-expanded="false"><i></i></button><nav class="nav" aria-label="Main"><a href="index.html"><span data-t="Home">Home</span></a><a href="projects.html"><span data-t="Projects">Projects</span></a><a href="demos.html" aria-current=page><span data-t="Demos">Demos</span></a><a href="about.html"><span data-t="About">About</span></a><a href="Akshithreddy-Sheri-Resume.pdf"><span data-t="Resume">Resume</span></a><a href="#contact"><span data-t="Contact">Contact</span></a></nav></header>
 <main id="main">
 <section class="lead"><div class="piece" data-lock="pins"></div><h1>Demos</h1><p>Interactive demos of my projects. Everything runs in your browser and nothing you type is sent anywhere.</p></section>
 <div class="play"><section class="toy full pick2" id="lockpick"><div><h2>Lock picking</h2><p>A lock turns when the gap in every pin stack lines up with the dark line. Tap a pin to push it up one step.</p><div class="pins"><button type="button" class="pin"><i class="sp"></i><i class="dr"></i><i class="ke"></i></button><button type="button" class="pin"><i class="sp"></i><i class="dr"></i><i class="ke"></i></button><button type="button" class="pin"><i class="sp"></i><i class="dr"></i><i class="ke"></i></button><button type="button" class="pin"><i class="sp"></i><i class="dr"></i><i class="ke"></i></button><button type="button" class="pin"><i class="sp"></i><i class="dr"></i><i class="ke"></i></button></div><p class="status" role="status">0 of 5 pins set.</p><div class="go"><button type="button" class="pill hot" id="pinShow">Show me</button><button type="button" class="pill" id="pinReset">Start over</button></div></div><div class="stage2" data-lock="pick"></div></section>
