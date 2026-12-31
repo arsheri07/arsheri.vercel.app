@@ -1,5 +1,9 @@
 (function () {
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, top = document.querySelector('.top'), $ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+  // addresses from the old one-page site still land in the right place
+  var old = { 'lead-router': 'projects', 'credential-leak-scanner': 'projects', kitchensense: 'projects', canary: 'projects', 'phishing-risk-analyzer': 'projects', experience: 'about', credentials: 'about' }, tag = location.hash.slice(1);
+  if (Object.prototype.hasOwnProperty.call(old, tag) && !document.getElementById(tag)) { location.replace(old[tag] + '.html#' + tag); return; }
+  if (tag === 'work' || tag === 'about') { location.replace((tag === 'work' ? 'projects' : 'about') + '.html'); return; }
   // header hides going down, returns going up
   var was = 0, nav = document.querySelector('.nav'), menu = document.querySelector('.menu');
   function head() { var y = scrollY; top.classList.toggle('solid', y > 40); if (Math.abs(y - was) > 6) { top.classList.toggle('away', y > was && y > 300); was = y; } }

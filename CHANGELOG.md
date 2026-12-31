@@ -2,6 +2,10 @@
 
 Live at https://arsheri.vercel.app (Vercel deploys every push to `main`).
 
+## 2026-12-30
+- Addresses from the old one-page site (such as `/#canary`) now open the right project.
+- Clearer wording for the Phishing Risk Analyzer deep scan and Lead Router team work; phone and tablet layout fixes; canonical links.
+
 ## 2026-12-29
 - Redesign: four pages, a 3D padlock, new project illustrations, and lead routing and lock picking demos. Fonts are now stored with the site.
 - Removed the Phishing Risk Analyzer live demo link: its host was returning 429 to visitors. The built-in demo stays.

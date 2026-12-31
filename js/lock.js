@@ -140,9 +140,9 @@
       var b = s.el.getBoundingClientRect(); if (b.bottom < 0 || b.top > H || !b.width) return; any = true;
       var g = target(s), q = still ? 1 : Math.min(1, .13 * dt); s.e += (g[0] - s.e) * q; s.o += (g[1] - s.o) * q * .7;
       var e = s.e, o = s.o, t = still ? 0 : (now - born) / 1000;
-      var intro = still ? 1 : ease(0, 1, (now - born) / 1100), unitPx = Math.min(b.width / (4 + (b.width < 600 ? 3.5 : 2.35) * e), b.height / (4 + 2.35 * e)) * (.8 + .2 * intro);
+      var intro = still ? 1 : ease(0, 1, (now - born) / 1100), unitPx = Math.min(b.width / (4 + (b.width < 600 || (b.width < 900 && b.height > b.width) ? 3.5 : 2.35) * e), b.height / (4 + 2.35 * e)) * (.8 + .2 * intro);
       var yaw = -.5 + .16 * sin(t * .6) - e * .52 + mx * .35 + spin + (1 - intro) * -2.4 + o * .15, pitch = .16 + .05 * sin(t * .8) + e * .12 + my * .22;
-      var root = mul(mul(move(b.width < 600 ? .55 * e : 0, 0, 0), rx(pitch)), mul(ry(yaw), move(0, -.42 - 1.12 * e - .15 * o, -.4 * e)));
+      var root = mul(mul(move(b.width < 600 || (b.width < 900 && b.height > b.width) ? .55 * e : 0, 0, 0), rx(pitch)), mul(ry(yaw), move(0, -.42 - 1.12 * e - .15 * o, -.4 * e)));
       var R = [unitPx * 2 / W, unitPx * 2 / H, (b.left + b.width / 2) / W * 2 - 1, 1 - (b.top + b.height / 2) / H * 2]; gl.uniform4f(U.R, R[0], R[1], R[2], R[3]);
       var solo = SOLO[s.mode];
       if (solo) { unitPx = Math.min(b.width, b.height) / solo.u * (.8 + .2 * intro); yaw = solo.yaw + .3 * sin(t * .5) + mx * .5 + spin + (1 - intro) * -2.4; root = mul(mul(move(0, still ? 0 : .04 * sin(t * .9), 0), mul(rz(solo.roll), rx(pitch))), mul(ry(yaw), move(-solo.c[0], -solo.c[1], -solo.c[2]))); gl.uniform4f(U.R, unitPx * 2 / W, unitPx * 2 / H, R[2], R[3]); }
